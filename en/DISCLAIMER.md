@@ -1,7 +1,7 @@
 # NoKiridding disclaimer and limitations
 
 Date: October 20, 2026  
-Version: 0.8.6
+Version: 0.8.7
 
 ## Purpose
 

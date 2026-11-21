@@ -207,7 +207,7 @@
     "message": "Domains targeted by phishing impersonation"
   },
   "protectionIntro": {
-    "message": "Register genuine domains of companies and services whose impersonators you want to detect here. The 169 included domains are checked automatically without setup."
+    "message": "Register genuine domains of companies and services whose impersonators you want to detect here. The 409 included domains are checked automatically without setup."
   },
   "protectionPatterns": {
     "message": "The following substitutions are checked. These are illustrative examples of visual confusion, not reports of actual incidents. A warning appears when a destination resembles a registered genuine domain."
@@ -267,7 +267,7 @@
     "message": "This domain is already registered. Edit its existing entry."
   },
   "protectionLimit": {
-    "message": "You can register up to 200 companies/services and 400 domains."
+    "message": "You can register up to 200 companies/services and 450 domains."
   },
   "protectionRuleFailed": {
     "message": "Chrome could not create a blocking rule for these domains. Your previous settings have been kept."

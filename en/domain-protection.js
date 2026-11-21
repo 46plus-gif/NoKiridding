@@ -2,7 +2,7 @@
   'use strict';
   const key = 'nokiriddingProtectedDomains';
   const firstId = 1000000;
-  const maximumDomains = 400;
+  const maximumDomains = 450;
   const defaults = globalThis.NoKiriddingDefaults || [];
   const escape = value => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   function validate(entries) {
@@ -107,8 +107,9 @@
     const domains = entries.flatMap(entry => entry.domains);
     // Chrome caps the compiled RE2 program for each rule at 2 KB.
     // Keep visual substitutions and added-name checks in separate small rules.
-    // Two rules per domain remain within Chrome 120's 1,000-regex-rule limit
-    // even for the maximum user list of 400 domains.
+    // Two rules per domain fit Chrome 120's 1,000 regex rules per rule type
+    // at the maximum user list of 450 domains (900 dynamic regex rules). Custom lists use dynamic rules;
+    // the separate static IDN rule does not consume that dynamic-rule quota.
     return domains.flatMap((domain, index) => {
       const visual = '([a-z0-9-]+\\.)*' + units(referenceBase(domain).domain).map(unit => unit.pattern).join('');
       const brand = units(referenceBase(domain).label).map(unit => unit.pattern).join('');

@@ -4,6 +4,15 @@ NoKiridding is a lookalike-character checker for desktop Chrome. It checks for C
 
 For example, it detects `аmazon`, where the first character is the Cyrillic `а` rather than the Latin `a` in `amazon`. It does not flag `amazen`, which uses only ordinary Latin letters. **It does not perform general spell-checking. The comparisons below cover five visual patterns and certain hyphen-separated name additions or suffix differences.**
 
+## Changes in 0.8.7
+
+- Fixed false warnings caused by missing genuine reference domains, including Rakuten Securities, Rakuten Bank and Rakuten Card. Added 21 Rakuten-related domains and 219 domains for Google, Amazon, Sony, Apple, Microsoft, Adobe and PayPal, for 240 additions verified against official sources.
+- The bundled list now has 107 companies/services and 409 domains, including regional sites and service endpoints. Official references and review dates are recorded in [PROTECTED-DOMAINS.csv](PROTECTED-DOMAINS.csv).
+- Raised the registration limit to 200 companies/services and 450 domains. This generates at most 900 comparison rules, leaving 100 below Chrome's limit of 1,000 dynamic regular-expression rules.
+- Character checks, Continue and allowed-site behavior are preserved. Customized comparison lists are not automatically merged with new bundled entries.
+
+All 62 relevant automated checks passed. Local tests also checked 720 URLs for the added genuine domains, 17 deceptive-name examples, 240 Cyrillic-subdomain examples, saving 450 domains and rejecting 451. The user reported updating the extension in Chrome. This does not verify every live website or every browser environment.
+
 ## Changes in 0.8.6
 
 - Redesigned the warning page with a gray background, a white card, an orange input-style outline and a larger disconnected-plug illustration.
@@ -26,7 +35,7 @@ Reference: [JPCERT/CC's public dataset](https://github.com/JPCERTCC/phishurl-lis
 
 ## Registered-domain comparisons
 
-Version 0.8.6 includes an editable initial list of 107 companies/services and 169 domains. These additional checks do not perform general spell-checking:
+Version 0.8.7 includes an editable initial list of 107 companies/services and 409 domains. These additional checks do not perform general spell-checking:
 
 - Five visual substitutions: `rn/m`, `0/o`, `1/l/i` (including an entered capital `I`), `vv/w`, and `cl/d`. Chrome lowercases hostnames, so `I` is compared as `i`.
 - Hyphen-separated additions around registered names, such as `support-mercari.com` and `amazon-support.com`. The same name with a different suffix is also compared. A name occurring only inside an unrelated word does not trigger this check.
@@ -37,7 +46,7 @@ The warning preserves the full entered hostname and highlights only differences 
 
 Registered official domains and their subdomains are excluded from these additional comparisons. The list does not cover every regional or service domain, so unregistered official domains and legitimate commentary sites can also trigger warnings. General spelling errors and all forms of impersonation are not covered.
 
-Open settings through the extension icon, then find **Domains targeted by phishing impersonation** to add, edit, remove or filter entries. Enter names and genuine domains verified on the official website, not fake domains. Separate multiple domains with commas or new lines. Limits: 200 companies/services and 400 domains. The list is stored only in this Chrome profile, without external transmission or synchronization. Custom lists survive updates; new bundled defaults are not automatically merged into them. If you customized an earlier list, add new entries such as VJA and Eki-net manually when needed.
+Open settings through the extension icon, then find **Domains targeted by phishing impersonation** to add, edit, remove or filter entries. Enter names and genuine domains verified on the official website, not fake domains. Separate multiple domains with commas or new lines. Limits: 200 companies/services and 450 domains. The list is stored only in this Chrome profile, without external transmission or synchronization. Custom lists survive updates; new bundled defaults are not automatically merged into them. If you customized an earlier list, add new entries such as VJA and Eki-net manually when needed.
 
 [Initial domains and official reference URLs](PROTECTED-DOMAINS.csv). This is a manually selected starting list, not a ranking or a measured coverage claim. Listing a domain does not establish the safety of every page below it.
 
@@ -57,23 +66,23 @@ Display example using the actual interface with the reserved hostname `аmazon.i
 
 **This does not block all phishing sites. No warning does not mean a site is safe.** Read the [disclaimer and limitations](DISCLAIMER.md) before use.
 
-[Download NoKiridding 0.8.6](https://github.com/46plus-gif/NoKiridding/raw/refs/heads/main/en/NoKiridding-0.8.6-en.zip)
+[Download NoKiridding 0.8.7](https://github.com/46plus-gif/NoKiridding/raw/refs/heads/main/en/NoKiridding-0.8.7-en.zip)
 
 This folder contains the English documentation and a complete copy of the extension. You do not need the Japanese folder.
 
-Version: 0.8.6. Requires desktop Chrome 120 or later. It does not run in mobile Chrome. The interface is Japanese when Chrome's UI language is Japanese, and English otherwise.
+Version: 0.8.7. Requires desktop Chrome 120 or later. It does not run in mobile Chrome. The interface is Japanese when Chrome's UI language is Japanese, and English otherwise.
 
 [English source files](https://github.com/46plus-gif/NoKiridding/tree/main/en)
 
 ## Install from a ZIP
 
-1. Download [NoKiridding-0.8.6-en.zip](https://github.com/46plus-gif/NoKiridding/raw/refs/heads/main/en/NoKiridding-0.8.6-en.zip). Use this extension ZIP, rather than GitHub's automatically generated “Source code” archive.
+1. Download [NoKiridding-0.8.7-en.zip](https://github.com/46plus-gif/NoKiridding/raw/refs/heads/main/en/NoKiridding-0.8.7-en.zip). Use this extension ZIP, rather than GitHub's automatically generated “Source code” archive.
 2. Extract the ZIP and place the extracted folder somewhere you will keep it.
 3. Enter `chrome://extensions` in Chrome's address bar.
 4. Turn on **Developer mode**.
 5. Select **Load unpacked**.
 6. Choose the extracted folder that directly contains `manifest.json`. Do not select only its `rules` or `icons` subfolder.
-7. Check that **NoKiridding** appears, its version is **0.8.6**, and its switch is on.
+7. Check that **NoKiridding** appears, its version is **0.8.7**, and its switch is on.
 
 Keep the extracted folder in place while using the extension. You may delete the downloaded ZIP. Organization-managed Chrome may prevent this installation method.
 
@@ -147,4 +156,4 @@ Unicode character data and Public Suffix List data have separate terms from the 
 - [Unicode confusables data](https://www.unicode.org/Public/security/latest/confusables.txt)
 - [Unicode confusable detection](https://www.unicode.org/reports/tr39/#Confusable_Detection)
 
-Version 0.8.6 bundles its character data. It does not query these sites or automatically update the data during use.
+Version 0.8.7 bundles its character data. It does not query these sites or automatically update the data during use.
