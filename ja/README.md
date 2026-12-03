@@ -78,7 +78,7 @@ Chromeの表示言語が日本語の場合は日本語、それ以外では英�
 
 [NoKiridding 0.8.8をダウンロード](https://github.com/46plus-gif/NoKiridding/raw/refs/heads/main/ja/NoKiridding-0.8.8-ja.zip)
 
-対象バージョン：0.8.5。Chrome 120以降が必要です。スマートフォン版Chromeでは動作しません。
+対象バージョン：0.8.8。Chrome 120以降が必要です。スマートフォン版Chromeでは動作しません。
 
 [日本語側のソース一式](https://github.com/46plus-gif/NoKiridding/tree/main/ja)
 
