@@ -1,7 +1,7 @@
 # NoKiridding プライバシーポリシー案
 
 作成日：2026年10月20日
-対象：NoKiridding 0.8.7
+対象：NoKiridding 0.8.8
 
 ## 使用する情報と目的
 

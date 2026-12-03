@@ -4,6 +4,12 @@ NoKiriddingは、英字にそっくりな別の文字を見つける、パソコ
 
 例えば、`amazon` の先頭の英字 `a` をキリル文字 `а` に置き換えた `аmazon` は検出します。一方、`amazen` のように通常の英字だけで綴りを変えた名前には反応しません。**一般的なスペルミスは判定しません。下記の追加機能では、登録ドメインに対する5種類の見間違いと、ハイフンで名前を付け足すパターンなどを調べます。**
 
+## 0.8.8の修正
+
+- サブドメインに `_` があっても本体の比較を続け、偽装名の検出が省かれないよう修正しました。
+- `amazon.com.be` の親の `com.be` をAmazonの名前として比較する誤判定を修正しました。正規の接続先の許可は維持しています。
+- 標準リストは409ドメイン、登録上限450件です。比較規則は816本です。追加8項目と既存9組のローカル検証に合格しました。Chrome実機での再確認は未実施です。
+
 ## 0.8.7の修正
 
 - 楽天証券・楽天銀行・楽天カードなどの正規サイトが、登録漏れのために警告される問題を修正しました。楽天関連21件と、Google・Amazon・Sony・Apple・Microsoft・Adobe・PayPalの正規ドメイン219件、計240件を公式資料に基づき標準リストへ追加しています。
@@ -70,7 +76,7 @@ NoKiriddingは、英字にそっくりな別の文字を見つける、パソコ
 
 Chromeの表示言語が日本語の場合は日本語、それ以外では英語で表示します。
 
-[NoKiridding 0.8.7をダウンロード](https://github.com/46plus-gif/NoKiridding/raw/refs/heads/main/ja/NoKiridding-0.8.7-ja.zip)
+[NoKiridding 0.8.8をダウンロード](https://github.com/46plus-gif/NoKiridding/raw/refs/heads/main/ja/NoKiridding-0.8.8-ja.zip)
 
 対象バージョン：0.8.5。Chrome 120以降が必要です。スマートフォン版Chromeでは動作しません。
 
@@ -80,13 +86,13 @@ Chromeの表示言語が日本語の場合は日本語、それ以外では英�
 
 Chromeウェブストアを使わず、ZIPを展開して手動で導入します。
 
-1. [NoKiridding-0.8.7-ja.zip](https://github.com/46plus-gif/NoKiridding/raw/refs/heads/main/ja/NoKiridding-0.8.7-ja.zip)をダウンロードします。GitHubが自動で用意する「Source code」のZIPとは別です。
+1. [NoKiridding-0.8.8-ja.zip](https://github.com/46plus-gif/NoKiridding/raw/refs/heads/main/ja/NoKiridding-0.8.8-ja.zip)をダウンロードします。GitHubが自動で用意する「Source code」のZIPとは別です。
 2. ZIPを展開し、展開したフォルダを、今後も保管する場所に置きます。
 3. Chromeのアドレス欄に `chrome://extensions` と入力して開きます。
 4. 右上の「デベロッパー モード」をオンにします。
 5. 「パッケージ化されていない拡張機能を読み込む」を押します。
 6. 展開したフォルダを選びます。`manifest.json` が直接入っているフォルダです。`rules` や `icons` だけを選ばないでください。
-7. 一覧に「NoKiridding」が表示され、バージョンが `0.8.7`、スイッチがオンになっていることを確認します。
+7. 一覧に「NoKiridding」が表示され、バージョンが `0.8.8`、スイッチがオンになっていることを確認します。
 
 導入後も、このフォルダは移動・削除しないでください。ダウンロード用のZIPは削除して構いません。
 

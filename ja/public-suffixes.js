@@ -14,7 +14,7 @@
   }
   function base(hostname) {
     const host = hostname.toLowerCase().replace(/\.$/, '');
-    if (!/^[a-z0-9.-]+$/.test(host) || /^(?:[0-9]+\.){3}[0-9]+$/.test(host)) return null;
+    if (!/^[a-z0-9_.-]+$/.test(host) || /^(?:[0-9]+\.){3}[0-9]+$/.test(host)) return null;
     const labels = host.split('.');
     let length = 1;
     for (let i = 0; i < labels.length; i++) {

@@ -8,6 +8,12 @@ NoKiridding is a lookalike-character checker for desktop Chrome. It checks for C
 
 For example, it detects `аmazon`, where the first character is the Cyrillic `а` rather than the Latin `a` in `amazon`. It does not flag `amazen`, which uses only ordinary Latin letters. **It does not perform general spell-checking. The comparisons below cover five visual patterns and certain hyphen-separated name additions or suffix differences.**
 
+### Changes in 0.8.8
+
+- Fixed comparison checks being skipped when a subdomain contains an underscore.
+- Fixed the parent of `amazon.com.be`, `com.be`, being used as an Amazon comparison name. The genuine destination remains exempt from similarity warnings.
+- The bundled list remains at 409 domains, with a 450-domain limit and 816 comparison rules. Eight new checks and nine existing local test suites passed. Installed-Chrome behavior has not been reverified.
+
 ### Changes in 0.8.7
 
 - Fixed false warnings caused by missing genuine reference domains, including Rakuten Securities, Rakuten Bank and Rakuten Card. Added 21 Rakuten-related domains and 219 domains for Google, Amazon, Sony, Apple, Microsoft, Adobe and PayPal, for 240 additions verified against official sources.
@@ -70,23 +76,23 @@ Display example using the actual interface with the reserved hostname `аmazon.i
 
 **This does not block all phishing sites. No warning does not mean a site is safe.** Read the [disclaimer and limitations](en/DISCLAIMER.md) before use.
 
-[Download NoKiridding 0.8.7](https://github.com/46plus-gif/NoKiridding/raw/refs/heads/main/en/NoKiridding-0.8.7-en.zip)
+[Download NoKiridding 0.8.8](https://github.com/46plus-gif/NoKiridding/raw/refs/heads/main/en/NoKiridding-0.8.8-en.zip)
 
 This folder contains the English documentation and a complete copy of the extension. You do not need the Japanese folder.
 
-Version: 0.8.7. Requires desktop Chrome 120 or later. It does not run in mobile Chrome. The interface is Japanese when Chrome's UI language is Japanese, and English otherwise.
+Version: 0.8.8. Requires desktop Chrome 120 or later. It does not run in mobile Chrome. The interface is Japanese when Chrome's UI language is Japanese, and English otherwise.
 
 [English source files](https://github.com/46plus-gif/NoKiridding/tree/main/en)
 
 ### Install from a ZIP
 
-1. Download [NoKiridding-0.8.7-en.zip](https://github.com/46plus-gif/NoKiridding/raw/refs/heads/main/en/NoKiridding-0.8.7-en.zip). Use this extension ZIP, rather than GitHub's automatically generated “Source code” archive.
+1. Download [NoKiridding-0.8.8-en.zip](https://github.com/46plus-gif/NoKiridding/raw/refs/heads/main/en/NoKiridding-0.8.8-en.zip). Use this extension ZIP, rather than GitHub's automatically generated “Source code” archive.
 2. Extract the ZIP and place the extracted folder somewhere you will keep it.
 3. Enter `chrome://extensions` in Chrome's address bar.
 4. Turn on **Developer mode**.
 5. Select **Load unpacked**.
 6. Choose the extracted folder that directly contains `manifest.json`. Do not select only its `rules` or `icons` subfolder.
-7. Check that **NoKiridding** appears, its version is **0.8.7**, and its switch is on.
+7. Check that **NoKiridding** appears, its version is **0.8.8**, and its switch is on.
 
 Keep the extracted folder in place while using the extension. You may delete the downloaded ZIP. Organization-managed Chrome may prevent this installation method.
 
@@ -168,6 +174,12 @@ NoKiriddingは、英字にそっくりな別の文字を見つける、パソコ
 
 例えば、`amazon` の先頭の英字 `a` をキリル文字 `а` に置き換えた `аmazon` は検出します。一方、`amazen` のように通常の英字だけで綴りを変えた名前には反応しません。**一般的なスペルミスは判定しません。下記の追加機能では、登録ドメインに対する5種類の見間違いと、ハイフンで名前を付け足すパターンなどを調べます。**
 
+### 0.8.8の修正
+
+- サブドメインに `_` があっても本体の比較を続け、偽装名の検出が省かれないよう修正しました。
+- `amazon.com.be` の親の `com.be` をAmazonの名前として比較する誤判定を修正しました。正規の接続先の許可は維持しています。
+- 標準リストは409ドメイン、登録上限450件です。比較規則は816本です。追加8項目と既存9組のローカル検証に合格しました。Chrome実機での再確認は未実施です。
+
 ### 0.8.7の修正
 
 - 楽天証券・楽天銀行・楽天カードなどの正規サイトが、登録漏れのために警告される問題を修正しました。楽天関連21件と、Google・Amazon・Sony・Apple・Microsoft・Adobe・PayPalの正規ドメイン219件、計240件を公式資料に基づき標準リストへ追加しています。
@@ -234,7 +246,7 @@ NoKiriddingは、英字にそっくりな別の文字を見つける、パソコ
 
 Chromeの表示言語が日本語の場合は日本語、それ以外では英語で表示します。
 
-[NoKiridding 0.8.7をダウンロード](https://github.com/46plus-gif/NoKiridding/raw/refs/heads/main/ja/NoKiridding-0.8.7-ja.zip)
+[NoKiridding 0.8.8をダウンロード](https://github.com/46plus-gif/NoKiridding/raw/refs/heads/main/ja/NoKiridding-0.8.8-ja.zip)
 
 対象バージョン：0.8.5。Chrome 120以降が必要です。スマートフォン版Chromeでは動作しません。
 
@@ -244,13 +256,13 @@ Chromeの表示言語が日本語の場合は日本語、それ以外では英�
 
 Chromeウェブストアを使わず、ZIPを展開して手動で導入します。
 
-1. [NoKiridding-0.8.7-ja.zip](https://github.com/46plus-gif/NoKiridding/raw/refs/heads/main/ja/NoKiridding-0.8.7-ja.zip)をダウンロードします。GitHubが自動で用意する「Source code」のZIPとは別です。
+1. [NoKiridding-0.8.8-ja.zip](https://github.com/46plus-gif/NoKiridding/raw/refs/heads/main/ja/NoKiridding-0.8.8-ja.zip)をダウンロードします。GitHubが自動で用意する「Source code」のZIPとは別です。
 2. ZIPを展開し、展開したフォルダを、今後も保管する場所に置きます。
 3. Chromeのアドレス欄に `chrome://extensions` と入力して開きます。
 4. 右上の「デベロッパー モード」をオンにします。
 5. 「パッケージ化されていない拡張機能を読み込む」を押します。
 6. 展開したフォルダを選びます。`manifest.json` が直接入っているフォルダです。`rules` や `icons` だけを選ばないでください。
-7. 一覧に「NoKiridding」が表示され、バージョンが `0.8.7`、スイッチがオンになっていることを確認します。
+7. 一覧に「NoKiridding」が表示され、バージョンが `0.8.8`、スイッチがオンになっていることを確認します。
 
 導入後も、このフォルダは移動・削除しないでください。ダウンロード用のZIPは削除して構いません。
 

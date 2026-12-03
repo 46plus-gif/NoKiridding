@@ -40,7 +40,11 @@
   const exactOrChild = (host, reference) => host === reference || host.endsWith('.' + reference);
   const base = globalThis.NoKiriddingSuffix.base;
   function referenceBase(reference) {
-    return base(reference) || { domain: reference, label: reference.split('.')[0], suffix: reference.split('.').slice(1).join('.') };
+    const parsed = base(reference);
+    // An explicitly registered child host remains an allowed destination, but
+    // must not turn its parent (e.g. com.be) into a company-name reference.
+    if (parsed && parsed.domain !== reference) return null;
+    return parsed || { domain: reference, label: reference.split('.')[0], suffix: reference.split('.').slice(1).join('.') };
   }
   function brandParts(host, target, reference) {
     const tokens = units(reference.label);
@@ -68,7 +72,7 @@
   }
   function inspect(hostname, entries = defaults, decodeLabel = value => value) {
     const canonicalHost = hostname.toLowerCase().replace(/\.$/, '');
-    if (!/^[a-z0-9.-]+$/.test(canonicalHost)) return null;
+    if (!/^[a-z0-9_.-]+$/.test(canonicalHost)) return null;
     const canonicalTarget = base(canonicalHost);
     if (!canonicalTarget) return null;
     const domains = entries.flatMap(entry => entry.domains);
@@ -80,7 +84,10 @@
     const offset = host.length - domain.length;
     const target = { domain, offset, label: decodeLabel(canonicalTarget.label),
       suffix: canonicalTarget.suffix.split('.').map(decodeLabel).join('.'), subdomain: host.slice(0, offset) };
-    const references = entries.flatMap(entry => entry.domains.map(domain => ({ name: entry.name, ...referenceBase(domain) })));
+    const references = entries.flatMap(entry => entry.domains.flatMap(domain => {
+      const reference = referenceBase(domain);
+      return reference ? [{ name: entry.name, ...reference }] : [];
+    }));
     for (const reference of references) {
       const tokens = units(reference.domain);
       const match = target.domain.match(new RegExp('^' + tokens.map(unit => '(' + unit.pattern + ')').join('') + '$'));
@@ -107,13 +114,15 @@
     const domains = entries.flatMap(entry => entry.domains);
     // Chrome caps the compiled RE2 program for each rule at 2 KB.
     // Keep visual substitutions and added-name checks in separate small rules.
-    // Two rules per domain fit Chrome 120's 1,000 regex rules per rule type
+    // At most two rules per domain fit Chrome 120's 1,000 regex rules per rule type
     // at the maximum user list of 450 domains (900 dynamic regex rules). Custom lists use dynamic rules;
     // the separate static IDN rule does not consume that dynamic-rule quota.
     return domains.flatMap((domain, index) => {
-      const visual = '([a-z0-9-]+\\.)*' + units(referenceBase(domain).domain).map(unit => unit.pattern).join('');
-      const brand = units(referenceBase(domain).label).map(unit => unit.pattern).join('');
-      const named = '([a-z0-9-]+\\.)*([a-z0-9-]*-)?' + brand + '(-[a-z0-9-]*)?(\\.[a-z0-9-]+)+';
+      const reference = referenceBase(domain);
+      if (!reference) return [];
+      const visual = '([a-z0-9_-]+\\.)*' + units(reference.domain).map(unit => unit.pattern).join('');
+      const brand = units(reference.label).map(unit => unit.pattern).join('');
+      const named = '([a-z0-9_-]+\\.)*([a-z0-9-]*-)?' + brand + '(-[a-z0-9-]*)?(\\.[a-z0-9-]+)+';
       return [visual, named].map((pattern, part) => ({
         id: firstId + index * 2 + part, priority: 1, action: { type: 'block' },
         condition: {
